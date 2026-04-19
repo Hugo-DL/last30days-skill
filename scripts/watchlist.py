@@ -178,13 +178,12 @@ def _run_topic(topic: dict) -> dict:
                 str(SCRIPT_DIR / "last30days.py"),
                 search_term,
                 "--emit=json",
-                "--quick",
                 "--lookback-days",
                 "90",
             ],
             capture_output=True,
             text=True,
-            timeout=300,
+            timeout=600,
         )
         duration = time.time() - start_time
         if result.returncode != 0:
